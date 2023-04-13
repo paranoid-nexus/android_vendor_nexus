@@ -33,10 +33,6 @@ PRODUCT_SYSTEM_DEFAULT_PROPERTIES += persist.sys.strictmode.disable=true
 PRODUCT_COPY_FILES += \
     vendor/nexus/prebuilt/common/bin/backuptool.sh:install/bin/backuptool.sh \
     vendor/nexus/prebuilt/common/bin/backuptool.functions:install/bin/backuptool.functions \
-    vendor/nexus/prebuilt/common/bin/50-nexus.sh:$(TARGET_COPY_OUT_SYSTEM)/addon.d/50-nexus.sh
-
-PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
-    system/addon.d/50-nexus.sh
 
 ifneq ($(strip $(AB_OTA_PARTITIONS) $(AB_OTA_POSTINSTALL_CONFIG)),)
 PRODUCT_COPY_FILES += \
