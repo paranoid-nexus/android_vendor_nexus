@@ -82,4 +82,7 @@
 
     <!-- Dreams -->
     <bool name="config_dreamsEnabledByDefault">false</bool>
+
+    <!-- Touch Slop -->
+    <dimen name="config_viewConfigurationTouchSlop">6dp</dimen>
 </resources>
