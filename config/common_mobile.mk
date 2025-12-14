@@ -37,6 +37,11 @@ endif
 PRODUCT_PACKAGES += \
     Launcher3Overlay
 
+# Charger
+PRODUCT_PACKAGES += \
+    custom_charger_animation \
+    custom_charger_animation_vendor
+
 # Media
 PRODUCT_PRODUCT_PROPERTIES += \
     media.recorder.show_manufacturer_and_model=true
