@@ -1,5 +1,5 @@
 # Inherit common Lineage stuff
-$(call inherit-product, vendor/lineage/config/common_mobile.mk)
+$(call inherit-product, vendor/nexus/config/common_mobile.mk)
 
 PRODUCT_SIZE := full
 
@@ -9,20 +9,12 @@ $(call inherit-product-if-exists, external/google-fonts/google-sans-flex/fonts.m
 # Apps
 PRODUCT_PACKAGES += \
     Camelot \
-    Etar \
     Profiles \
-    Recorder \
-    Seedvault \
-    Twelve
+    Seedvault
 
 ifneq ($(PRODUCT_NO_CAMERA),true)
 PRODUCT_PACKAGES += \
     Aperture
-endif
-
-ifneq ($(TARGET_EXCLUDES_AUDIOFX),true)
-PRODUCT_PACKAGES += \
-    AudioFX
 endif
 
 # Extra cmdline tools
@@ -36,5 +28,5 @@ PRODUCT_PACKAGES += \
     FontGoogleSansFlexOverlay
 
 # Include Lineage LatinIME dictionaries
-PRODUCT_PACKAGE_OVERLAYS += vendor/lineage/overlay/dictionaries
-PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/lineage/overlay/dictionaries
+PRODUCT_PACKAGE_OVERLAYS += vendor/nexus/overlay/dictionaries
+PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += vendor/nexus/overlay/dictionaries
