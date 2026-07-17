@@ -37,6 +37,7 @@ endif
 PRODUCT_PACKAGES += \
     Launcher3Overlay
 
+ifeq ($(LINEAGE_BUILD),true)
 # Charger
 PRODUCT_PACKAGES += \
     charger_res_images
@@ -50,6 +51,7 @@ endif
 # Legal
 PRODUCT_PRODUCT_PROPERTIES += \
     ro.lineagelegal.url=https://lineageos.org/legal
+endif
 
 # Media
 PRODUCT_PRODUCT_PROPERTIES += \

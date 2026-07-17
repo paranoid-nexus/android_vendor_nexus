@@ -9,11 +9,11 @@ $(call inherit-product-if-exists, external/google-fonts/google-sans-flex/fonts.m
 # Apps
 PRODUCT_PACKAGES += \
     Camelot \
-    Etar \
+#    Etar \
     Profiles \
-    Recorder \
-    Seedvault \
-    Twelve
+#    Recorder \
+    Seedvault
+#    Twelve
 
 ifneq ($(PRODUCT_NO_CAMERA),true)
 PRODUCT_PACKAGES += \
