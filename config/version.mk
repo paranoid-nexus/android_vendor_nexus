@@ -1,45 +1,58 @@
-PRODUCT_VERSION_MAJOR = 24
-PRODUCT_VERSION_MINOR = 0
+# NexusOS Versioning
+PRODUCT_VERSION_MAJOR := 17
+PRODUCT_VERSION_MINOR := 0
 
-ifeq ($(LINEAGE_VERSION_APPEND_TIME_OF_DAY),true)
-    LINEAGE_BUILD_DATE := $(shell date -u +%Y%m%d_%H%M%S)
-else
-    LINEAGE_BUILD_DATE := $(shell date -u +%Y%m%d)
+NEXUS_BUILD_TYPE ?= UNOFFICIAL
+
+# Get current UTC date components
+NEXUS_DATE_YEAR := $(shell date -u +%Y)
+NEXUS_DATE_MONTH := $(shell date -u +%m)
+NEXUS_DATE_DAY := $(shell date -u +%d)
+NEXUS_DATE_HOUR := $(shell date -u +%H)
+NEXUS_DATE_MINUTE := $(shell date -u +%M)
+
+# Final build date in YYYYMMDD-HHMM format
+NEXUS_BUILD_DATE := $(NEXUS_DATE_YEAR)$(NEXUS_DATE_MONTH)$(NEXUS_DATE_DAY)-$(NEXUS_DATE_HOUR)$(NEXUS_DATE_MINUTE)
+
+# Target product short name
+TARGET_PRODUCT_SHORT := $(subst nexus_,,$(NEXUS_BUILD))
+
+# OFFICIAL device check
+ifeq ($(NEXUS_BUILD_TYPE), OFFICIAL)
+  NEXUS_OFFICIAL_LIST := $(shell cat vendor/ota/devices)
+  ifeq ($(filter $(NEXUS_BUILD), $(NEXUS_OFFICIAL_LIST)), $(NEXUS_BUILD))
+    IS_OFFICIAL := true
+    NEXUS_BUILD_TYPE := OFFICIAL
+  endif
+  ifneq ($(IS_OFFICIAL), true)
+    NEXUS_BUILD_TYPE := UNOFFICIAL
+    $(error Device is not official "$(NEXUS_BUILD)")
+  endif
 endif
 
-# Set LINEAGE_BUILDTYPE from the env RELEASE_TYPE, for jenkins compat
-
-ifndef LINEAGE_BUILDTYPE
-    ifdef RELEASE_TYPE
-        # Starting with "LINEAGE_" is optional
-        RELEASE_TYPE := $(shell echo $(RELEASE_TYPE) | sed -e 's|^LINEAGE_||g')
-        LINEAGE_BUILDTYPE := $(RELEASE_TYPE)
-    endif
+# Extra version suffix if unofficial
+ifeq ($(NEXUS_BUILD_TYPE), UNOFFICIAL)
+  ifneq ($(TARGET_UNOFFICIAL_BUILD_ID),)
+    NEXUS_EXTRAVERSION := -$(TARGET_UNOFFICIAL_BUILD_ID)
+  endif
 endif
 
-# Filter out random types, so it'll reset to UNOFFICIAL
-ifeq ($(filter RELEASE NIGHTLY SNAPSHOT EXPERIMENTAL,$(LINEAGE_BUILDTYPE)),)
-    LINEAGE_BUILDTYPE := UNOFFICIAL
-    LINEAGE_EXTRAVERSION :=
-endif
+# Complete version suffix
+NEXUS_VERSION_SUFFIX := $(NEXUS_BUILD_DATE)-$(NEXUS_BUILD_TYPE)$(NEXUS_EXTRAVERSION)-$(NEXUS_BUILD)
 
-ifeq ($(LINEAGE_BUILDTYPE), UNOFFICIAL)
-    ifneq ($(TARGET_UNOFFICIAL_BUILD_ID),)
-        LINEAGE_EXTRAVERSION := -$(TARGET_UNOFFICIAL_BUILD_ID)
-    endif
-endif
+# Internal and Display versions
+NEXUS_VERSION := $(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(NEXUS_VERSION_SUFFIX)
+NEXUS_MODVERSION := $(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(NEXUS_BUILD_TYPE)-$(NEXUS_BUILD)
+NEXUS_DISPLAY_VERSION := NexusOS-$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(NEXUS_BUILD_TYPE)
+NEXUS_FINGERPRINT := NexusOS/$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)/$(TARGET_PRODUCT_SHORT)/$(NEXUS_BUILD_DATE)
 
-LINEAGE_VERSION_SUFFIX := $(LINEAGE_BUILD_DATE)-$(LINEAGE_BUILDTYPE)$(LINEAGE_EXTRAVERSION)-$(LINEAGE_BUILD)
-
-# Internal version
-LINEAGE_VERSION := $(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR)-$(LINEAGE_VERSION_SUFFIX)
-
-# Display version
-LINEAGE_DISPLAY_VERSION := $(PRODUCT_VERSION_MAJOR)-$(LINEAGE_VERSION_SUFFIX)
-
-# LineageOS version properties
+# NexusOS Version Props
 PRODUCT_PRODUCT_PROPERTIES += \
-    ro.lineage.version=$(LINEAGE_VERSION) \
-    ro.lineage.display.version=$(LINEAGE_DISPLAY_VERSION) \
-    ro.lineage.build.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
-    ro.lineage.releasetype=$(LINEAGE_BUILDTYPE)
+    ro.nexus.version=$(NEXUS_VERSION) \
+    ro.nexus.modversion=$(NEXUS_MODVERSION) \
+    ro.nexus.display.version=$(NEXUS_DISPLAY_VERSION) \
+    ro.nexus.build.date=$(NEXUS_BUILD_DATE) \
+    ro.nexus.build.version=$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR) \
+    ro.nexus.releasetype=$(NEXUS_BUILD_TYPE) \
+    ro.nexus.fingerprint=$(NEXUS_FINGERPRINT) \
+    ro.nexus.device=$(NEXUS_BUILD)
