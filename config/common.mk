@@ -3,6 +3,7 @@ $(call inherit-product-if-exists, vendor/extra/product.mk)
 
 # Inherit our configurations
 $(call inherit-product, vendor/nexus/config/nexus.mk)
+$(call inherit-product, vendor/gms/gms.mk)
 
 # Exclude repos from bp scanning
 PRODUCT_SOURCE_ROOT_DIRS += -kernel/platform
