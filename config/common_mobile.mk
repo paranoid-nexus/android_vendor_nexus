@@ -66,7 +66,9 @@ PRODUCT_PACKAGES += \
     extphonelib.xml \
     extphonelib_product.xml \
     ims-ext-common \
-    ims_ext_common.xml
+    ims_ext_common.xml \
+    qti-telephony-utils \
+    qti_telephony_utils.xml
 
 # TextClassifier
 PRODUCT_PACKAGES += \
