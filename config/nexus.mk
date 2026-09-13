@@ -1,3 +1,7 @@
+# Exclude repos from bp scanning
+PRODUCT_SOURCE_ROOT_DIRS += \
+    -packages/modules/Bluetooth/system/test/headless
+
 # Disable async MTE on system_server
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     arm64.memtag.process.system_server=off
