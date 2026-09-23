@@ -7,3 +7,6 @@ endef
 
 # Include board/platform macros
 include vendor/nexus/build/core/utils.mk
+
+# Include default installed modules
+include vendor/nexus/build/core/default_installed_modules.mk
